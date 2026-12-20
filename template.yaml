@@ -1,0 +1,184 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Fog Mode - Winter rail connection risk assistant (WinterHacks AWS)
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 60
+    MemorySize: 256
+    Environment:
+      Variables:
+        JOURNEYS_TABLE: !Ref JourneysTable
+        SNAPSHOTS_TABLE: !Ref SnapshotsTable
+        DATA_PROVIDER: !Ref DataProviderMode
+        TRAIN_API_BASE_URL: !Ref TrainApiBaseUrl
+        TRAIN_API_STATUS_PATH: !Ref TrainApiStatusPath
+        TRAIN_API_KEY: !Ref TrainApiKey
+        TRAIN_API_HOST: !Ref TrainApiHost
+        TELEGRAM_BOT_TOKEN: !Ref TelegramBotToken
+        TELEGRAM_WEBHOOK_SECRET: !Ref TelegramWebhookSecret
+        TELEGRAM_BOT_USERNAME: !Ref TelegramBotUsername
+        VERDICT_BASE_URL: !Ref VerdictBaseUrl
+        REPLAY_TIME_COMPRESSION: !Ref ReplayTimeCompression
+
+Parameters:
+  DataProviderMode:
+    Type: String
+    Default: replay
+    AllowedValues: [live, replay, mock]
+  TrainApiBaseUrl:
+    Type: String
+    Default: ""
+  TrainApiStatusPath:
+    Type: String
+    Default: "/api/LiveTrainApi/"
+  TrainApiKey:
+    Type: String
+    NoEcho: true
+    Default: "unset"
+  TrainApiHost:
+    Type: String
+    Default: ""
+  TelegramBotToken:
+    Type: String
+    NoEcho: true
+    Default: "unset"
+  TelegramWebhookSecret:
+    Type: String
+    NoEcho: true
+    Default: "unset"
+  TelegramBotUsername:
+    Type: String
+    Default: "unset"
+  VerdictBaseUrl:
+    Type: String
+    Default: ""
+  ReplayTimeCompression:
+    Type: String
+    Default: "60.0"
+
+Resources:
+  JourneysTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: journey_id
+          AttributeType: S
+        - AttributeName: user_chat_id
+          AttributeType: S
+        - AttributeName: active
+          AttributeType: S
+      KeySchema:
+        - AttributeName: journey_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: user_chat_id-index
+          KeySchema:
+            - AttributeName: user_chat_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+        - IndexName: active-index
+          KeySchema:
+            - AttributeName: active
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  SnapshotsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: journey_id
+          AttributeType: S
+        - AttributeName: recorded_at_utc
+          AttributeType: S
+      KeySchema:
+        - AttributeName: journey_id
+          KeyType: HASH
+        - AttributeName: recorded_at_utc
+          KeyType: RANGE
+
+  PollerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src.handlers.poller.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref JourneysTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SnapshotsTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - polly:SynthesizeSpeech
+              Resource: "*"
+      Events:
+        FiveMinutePoll:
+          Type: Schedule
+          Properties:
+            Schedule: rate(5 minutes)
+            Enabled: true
+
+  TelegramWebhookFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src.handlers.webhook.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref JourneysTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SnapshotsTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - polly:SynthesizeSpeech
+              Resource: "*"
+      Events:
+        WebhookPost:
+          Type: HttpApi
+          Properties:
+            Path: /telegram/webhook
+            Method: post
+
+  VerdictApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src.handlers.verdict_api.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref JourneysTable
+      Events:
+        LandingGet:
+          Type: HttpApi
+          Properties:
+            Path: /
+            Method: get
+        VerdictPageGet:
+          Type: HttpApi
+          Properties:
+            Path: /verdict.html
+            Method: get
+        VerdictApiGet:
+          Type: HttpApi
+          Properties:
+            Path: /api/verdict
+            Method: get
+
+Outputs:
+  JourneysTableName:
+    Value: !Ref JourneysTable
+  SnapshotsTableName:
+    Value: !Ref SnapshotsTable
+  PollerFunctionArn:
+    Value: !GetAtt PollerFunction.Arn
+  HttpApiUrl:
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  TelegramWebhookUrl:
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/telegram/webhook"
