@@ -1,0 +1,8 @@
+# Required transfer buffer in minutes by traveller profile
+profiles:
+  backpack: 8
+  family_luggage: 15
+  wheelchair_elderly: 25
+
+# Extra buffer when a platform change is likely or unknown
+platform_change_extra_minutes: 7

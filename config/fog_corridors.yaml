@@ -1,0 +1,46 @@
+# Heuristic fog-corridor and Monte Carlo segment delay parameters.
+# Calibrate these values from collected data/recorded/ snapshots.
+
+fog_hours_ist:
+  start_hour: 22
+  end_hour: 10
+
+# North-Indian winter fog belt station codes
+fog_corridor_stations:
+  - GAYA
+  - DDU
+  - BSB
+  - PRYJ
+  - CNB
+  - TDL
+  - ALJN
+  - GZB
+  - NDLS
+  - ANVT
+  - DLI
+  - PNBE
+  - LKO
+  - MB
+  - BE
+  - AGC
+  - GWL
+  - JHS
+
+segment_delay_delta_minutes:
+  # Clear daytime non-corridor segment: slight slack recovery possible
+  base_mean: -1.0
+  base_std: 4.0
+  # Added when segment falls in 22:00-10:00 IST fog hours
+  fog_hour_mean_add: 7.0
+  fog_hour_std_mult: 2.2
+  # Added when either station is in fog_corridor_stations
+  fog_corridor_mean_add: 5.0
+  fog_corridor_std_mult: 1.5
+  # Max schedule slack recovery per segment (prevents unrealistic negative jumps)
+  min_delta: -6.0
+
+train_b_departure_uncertainty_minutes:
+  base_std: 5.0
+  fog_hour_std_mult: 1.8
+  # B cannot depart earlier than scheduled departure
+  allow_early_departure: false
