@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fog Mode — Journey Verdict Card</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    .wrap { max-width:480px; margin:0 auto; padding:20px 16px 40px; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+    .top a { color:#38bdf8; text-decoration:none; font-size:13px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
+    .badge { display:inline-block; padding:5px 12px; border-radius:999px; font-weight:800; font-size:13px; letter-spacing:.04em; }
+    .SAFE { background:#064e3b; color:#6ee7b7; }
+    .RISKY { background:#78350f; color:#fcd34d; }
+    .LIKELY_MISS { background:#7f1d1d; color:#fca5a5; }
+    .prob { font-size:40px; font-weight:800; margin:10px 0 4px; }
+    .route { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+    .stat { background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:10px; }
+    .stat .k { font-size:11px; color:var(--muted); text-transform:uppercase; }
+    .stat .v { font-size:15px; font-weight:700; margin-top:2px; }
+    .reason { font-size:14px; color:#d1d5db; margin-top:10px; }
+    h2 { font-size:15px; margin:0 0 8px; }
+    .item { padding:8px 0; border-top:1px solid var(--border); font-size:14px; }
+    .item:first-of-type { border-top:0; padding-top:0; }
+    .muted { color:var(--muted); font-size:13px; }
+    .err { color:#fca5a5; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <strong>Fog Mode</strong>
+      <a href="/">&larr; Home</a>
+    </div>
+    <div id="app" class="card"><p class="muted">Loading journey verdict...</p></div>
+  </main>
+
+  <script>
+    function fmtTime(iso) {
+      if (!iso) return "--:--";
+      const m = String(iso).match(/T(\d{2}:\d{2})/);
+      return m ? m[1] : iso;
+    }
+
+    async function load() {
+      const app = document.getElementById("app");
+      const token = new URLSearchParams(location.search).get("token");
+      if (!token) {
+        app.innerHTML = '<p class="err">Missing journey token. Open the link from your Telegram bot.</p>';
+        return;
+      }
+      try {
+        const res = await fetch("/api/verdict?token=" + encodeURIComponent(token));
+        const data = await res.json();
+        if (!res.ok) {
+          app.innerHTML = '<p class="err">' + (data.error || "Journey not found") + "</p>";
+          return;
+        }
+        const v = data.verdict || {};
+        const badgeCls = ["SAFE", "RISKY", "LIKELY_MISS"].includes(v.verdict) ? v.verdict : "RISKY";
+        let html = `
+          <section class="card">
+            <span class="badge ${badgeCls}">${v.verdict || "PENDING"}</span>
+            <div class="prob">${v.probability !== undefined ? Math.round(v.probability) + "%" : "--"}</div>
+            <div class="route">Train ${data.leg_a.train_no} &rarr; Train ${data.leg_b.train_no} &middot; Transfer at <strong>${data.leg_a.transfer_station}</strong> &rarr; ${data.leg_b.dest}</div>
+            <div class="grid">
+              <div class="stat"><div class="k">Leg A Arr (p10-p90)</div><div class="v">${fmtTime(v.arrival_p10_ist)}–${fmtTime(v.arrival_p90_ist)}</div></div>
+              <div class="stat"><div class="k">Train B Dep</div><div class="v">${fmtTime(v.expected_b_departure_ist)}</div></div>
+              <div class="stat"><div class="k">Decide By</div><div class="v">${fmtTime(v.decide_by_ist)} IST</div></div>
+              <div class="stat"><div class="k">Transfer Buffer</div><div class="v">${v.required_transfer_minutes || "--"} min (${data.transfer_profile})</div></div>
+            </div>
+            <p class="reason">${v.reason || "Waiting for first poller run..."}</p>
+          </section>`;
+
+        if (Array.isArray(data.plan_b) && data.plan_b.length > 0) {
+          html += `<section class="card"><h2>Plan B (${data.leg_a.transfer_station} &rarr; ${data.leg_b.dest})</h2>`;
+          for (const opt of data.plan_b) {
+            const d = opt.delay_minutes > 0 ? ` (+${opt.delay_minutes}m)` : " (on time)";
+            html += `<div class="item"><strong>${opt.train_no} ${opt.name}</strong><br/><span class="muted">Exp dep ${fmtTime(opt.expected_departure_ist)}${d} &middot; ${opt.seat_availability}</span></div>`;
+          }
+          html += `</section>`;
+        }
+
+        if (data.money_guard) {
+          const mg = data.money_guard;
+          html += `
+            <section class="card">
+              <h2>Money Guard &middot; ${mg.title}</h2>
+              <p style="margin:0 0 6px;font-size:14px;">${mg.summary}</p>
+              <p style="margin:0 0 6px;font-size:14px;">${mg.action}</p>
+              ${mg.tdr_deadline_ist ? `<p style="margin:0 0 6px;font-size:13px;"><strong>TDR deadline (approx):</strong> ${fmtTime(mg.tdr_deadline_ist)} IST</p>` : ""}
+              <p class="muted">${mg.disclaimer}</p>
+            </section>`;
+        }
+
+        app.outerHTML = html;
+      } catch (err) {
+        app.innerHTML = '<p class="err">Failed to load verdict card.</p>';
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

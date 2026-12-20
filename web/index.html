@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fog Mode — Winter Rail Connection Assistant</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:480px; margin:0 auto; padding:24px 16px 40px; }
+    .tag { display:inline-block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); background:#0c4a6e44; padding:4px 10px; border-radius:999px; }
+    h1 { font-size:28px; margin:12px 0 8px; line-height:1.2; }
+    .lead { color:var(--muted); margin:0 0 20px; font-size:15px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
+    .card h2 { font-size:15px; margin:0 0 8px; }
+    ul { margin:0; padding-left:18px; color:var(--muted); font-size:14px; }
+    li + li { margin-top:6px; }
+    form { display:flex; gap:8px; margin-top:10px; }
+    input { flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0b1120; color:var(--text); font-size:14px; }
+    button { padding:10px 14px; border-radius:10px; border:0; background:var(--accent); color:#082f49; font-weight:700; cursor:pointer; font-size:14px; }
+    .foot { font-size:12px; color:var(--muted); text-align:center; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="tag">WinterHacks · AWS Serverless</span>
+    <h1>Fog Mode</h1>
+    <p class="lead">3 AM winter fog mein 2-train connection catch hoga ya miss? Notification-first Telegram assistant jo batata hai: <strong>risk</strong>, <strong>Plan B</strong>, aur <strong>IRCTC refund rule</strong>.</p>
+
+    <section class="card">
+      <h2>How it works</h2>
+      <ul>
+        <li>Telegram bot par <code>/track</code> bhejein (Train A, Train B, transfer station, profile).</li>
+        <li>Har 5 min background mein 2,000-run Monte Carlo fog risk check hota hai.</li>
+        <li>Alert sirf tab aata hai jab verdict badle, chance &ge;15% shift ho, ya decide-by 20 min mein ho.</li>
+        <li><code>/pickup</code> link se family ko sirf 20+ min ETA shift par update milta hai.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Open your Verdict Card</h2>
+      <p style="margin:0 0 8px;color:var(--muted);font-size:14px;">Telegram alert mein mila journey token paste karein:</p>
+      <form action="/verdict.html" method="get">
+        <input type="text" name="token" placeholder="Paste journey token..." required />
+        <button type="submit">View</button>
+      </form>
+    </section>
+
+    <p class="foot">Heuristic estimate · Always verify schedules &amp; TDR rules on NTES / IRCTC.</p>
+  </main>
+</body>
+</html>
