@@ -1,0 +1,49 @@
+# Candidate connecting trains for Plan B when primary connection is RISKY / LIKELY_MISS.
+# Times are scheduled departures in IST (HH:MM). LiveProvider/ReplayProvider delays are applied when available.
+
+corridors:
+  CNB->NDLS:
+    - train_no: "12451"
+      name: "Shram Shakti Exp"
+      dep_hhmm: "23:55"
+      arr_hhmm: "06:00"
+    - train_no: "12303"
+      name: "Poorva Exp"
+      dep_hhmm: "00:40"
+      arr_hhmm: "06:05"
+    - train_no: "12559"
+      name: "Shiv Ganga Exp"
+      dep_hhmm: "02:50"
+      arr_hhmm: "08:25"
+    - train_no: "12417"
+      name: "Prayagraj Exp"
+      dep_hhmm: "06:15"
+      arr_hhmm: "11:30"
+    - train_no: "12003"
+      name: "LKO Shatabdi"
+      dep_hhmm: "16:45"
+      arr_hhmm: "22:25"
+
+  PRYJ->NDLS:
+    - train_no: "12417"
+      name: "Prayagraj Exp"
+      dep_hhmm: "22:10"
+      arr_hhmm: "07:00"
+    - train_no: "12559"
+      name: "Shiv Ganga Exp"
+      dep_hhmm: "00:15"
+      arr_hhmm: "08:25"
+    - train_no: "12301"
+      name: "Howrah Rajdhani"
+      dep_hhmm: "02:42"
+      arr_hhmm: "10:00"
+
+  NDLS->LKO:
+    - train_no: "12420"
+      name: "Gomti Exp"
+      dep_hhmm: "12:20"
+      arr_hhmm: "21:30"
+    - train_no: "12230"
+      name: "Lucknow Mail"
+      dep_hhmm: "22:00"
+      arr_hhmm: "06:45"

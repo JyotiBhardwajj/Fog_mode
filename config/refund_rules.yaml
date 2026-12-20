@@ -1,0 +1,19 @@
+disclaimer: "Rules are indicative only. Always verify exact TDR timelines and eligibility on IRCTC before cancelling."
+
+rules:
+  linked_pnr:
+    title: "Linked PNR (Connecting Journey)"
+    summary: "Dono trains ek hi PNR / linked PNR par hain, toh missed connection TDR file ho sakta hai."
+    tdr_deadline_hours_after_leg_a_arrival: 3
+    action: "Train A ke transfer station par actual arrival ke 3 ghante ke andar IRCTC par TDR file karein ('Train Late / Connection Missed')."
+
+  separate:
+    title: "Separate Tickets (No Connection Protection)"
+    summary: "Alag-alag tickets par missed connection refund NAHI milta."
+    boarding_late_threshold_hours: 3
+    action: "Agar Train A aapke boarding station par 3 ghante se zyada late hai aur aapne board nahi kiya, toh train ke actual departure se pehle TDR file karke full refund le sakte hain. Warna Train B ko alag se chart/cancel rule ke hisaab se cancel karein."
+
+  unknown:
+    title: "Ticket Mode Unknown"
+    summary: "Confirm karein ki dono legs ek linked PNR par hain ya alag tickets."
+    action: "Linked PNR hai toh Train A arrival ke 3h ke andar TDR file karein. Alag tickets par connection refund nahi milta; boarding station par >3h late rule check karein."
