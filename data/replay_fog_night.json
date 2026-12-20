@@ -1,0 +1,257 @@
+{
+  "scenario": "Winter fog night: 12301 -> 12417 transfer at CNB",
+  "transfer_station": "CNB",
+  "frames": [
+    {
+      "offset_minutes": 0,
+      "simulated_time_ist": "2026-12-19T22:35:00+05:30",
+      "trains": {
+        "12301": {
+          "data": {
+            "delay": 5,
+            "current_station_code": "GAYA",
+            "update_time": "2026-12-19 22:33:00",
+            "status_as_of": "Live",
+            "train_start_date": "2026-12-19",
+            "next_stoppage_info": {"next_stoppage": "DDU", "next_stoppage_time_diff": "2h 10m", "next_stoppage_delay": 5},
+            "previous_stations": [
+              {"station_code": "HWH", "sta": "16:50", "etd": "16:50", "halt": 0}
+            ],
+            "upcoming_stations": [
+              {"station_code": "DDU", "sta": "00:43", "etd": "00:50", "halt": 7},
+              {"station_code": "PRYJ", "sta": "02:40", "etd": "02:42", "halt": 2},
+              {"station_code": "CNB", "sta": "04:45", "etd": "04:50", "halt": 5},
+              {"station_code": "NDLS", "sta": "10:00", "etd": "10:00", "halt": 0}
+            ]
+          }
+        },
+        "12417": {
+          "data": {
+            "delay": 0,
+            "current_station_code": "",
+            "update_time": "2026-12-19 22:30:00",
+            "status_as_of": "Not Started",
+            "train_start_date": "2026-12-20",
+            "next_stoppage_info": {},
+            "previous_stations": [],
+            "upcoming_stations": [
+              {"station_code": "CNB", "sta": "06:10", "etd": "06:15", "halt": 5},
+              {"station_code": "ALJN", "sta": "09:15", "etd": "09:17", "halt": 2},
+              {"station_code": "NDLS", "sta": "11:30", "etd": "11:30", "halt": 0}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "offset_minutes": 30,
+      "simulated_time_ist": "2026-12-19T23:05:00+05:30",
+      "trains": {
+        "12301": {
+          "data": {
+            "delay": 35,
+            "current_station_code": "GAYA",
+            "update_time": "2026-12-19 23:03:00",
+            "status_as_of": "Live",
+            "train_start_date": "2026-12-19",
+            "next_stoppage_info": {"next_stoppage": "DDU", "next_stoppage_time_diff": "2h 15m", "next_stoppage_delay": 35},
+            "previous_stations": [
+              {"station_code": "HWH", "sta": "16:50", "etd": "16:50", "halt": 0},
+              {"station_code": "GAYA", "sta": "22:32", "etd": "22:35", "halt": 3}
+            ],
+            "upcoming_stations": [
+              {"station_code": "DDU", "sta": "00:43", "etd": "00:50", "halt": 7},
+              {"station_code": "PRYJ", "sta": "02:40", "etd": "02:42", "halt": 2},
+              {"station_code": "CNB", "sta": "04:45", "etd": "04:50", "halt": 5},
+              {"station_code": "NDLS", "sta": "10:00", "etd": "10:00", "halt": 0}
+            ]
+          }
+        },
+        "12417": {
+          "data": {
+            "delay": 0,
+            "current_station_code": "",
+            "update_time": "2026-12-19 23:00:00",
+            "status_as_of": "Not Started",
+            "train_start_date": "2026-12-20",
+            "next_stoppage_info": {},
+            "previous_stations": [],
+            "upcoming_stations": [
+              {"station_code": "CNB", "sta": "06:10", "etd": "06:15", "halt": 5},
+              {"station_code": "ALJN", "sta": "09:15", "etd": "09:17", "halt": 2},
+              {"station_code": "NDLS", "sta": "11:30", "etd": "11:30", "halt": 0}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "offset_minutes": 60,
+      "simulated_time_ist": "2026-12-19T23:35:00+05:30",
+      "trains": {
+        "12301": {
+          "data": {
+            "delay": 70,
+            "current_station_code": "DDU",
+            "update_time": "2026-12-19 23:33:00",
+            "status_as_of": "Live",
+            "train_start_date": "2026-12-19",
+            "next_stoppage_info": {"next_stoppage": "PRYJ", "next_stoppage_time_diff": "3h 05m", "next_stoppage_delay": 70},
+            "previous_stations": [
+              {"station_code": "HWH", "sta": "16:50", "etd": "16:50", "halt": 0},
+              {"station_code": "GAYA", "sta": "22:32", "etd": "22:35", "halt": 3}
+            ],
+            "upcoming_stations": [
+              {"station_code": "DDU", "sta": "00:43", "etd": "00:50", "halt": 7},
+              {"station_code": "PRYJ", "sta": "02:40", "etd": "02:42", "halt": 2},
+              {"station_code": "CNB", "sta": "04:45", "etd": "04:50", "halt": 5},
+              {"station_code": "NDLS", "sta": "10:00", "etd": "10:00", "halt": 0}
+            ]
+          }
+        },
+        "12417": {
+          "data": {
+            "delay": 10,
+            "current_station_code": "",
+            "update_time": "2026-12-19 23:32:00",
+            "status_as_of": "Rescheduled",
+            "train_start_date": "2026-12-20",
+            "next_stoppage_info": {},
+            "previous_stations": [],
+            "upcoming_stations": [
+              {"station_code": "CNB", "sta": "06:10", "etd": "06:15", "halt": 5},
+              {"station_code": "ALJN", "sta": "09:15", "etd": "09:17", "halt": 2},
+              {"station_code": "NDLS", "sta": "11:30", "etd": "11:30", "halt": 0}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "offset_minutes": 90,
+      "simulated_time_ist": "2026-12-20T00:05:00+05:30",
+      "trains": {
+        "12301": {
+          "data": {
+            "delay": 115,
+            "current_station_code": "PRYJ",
+            "update_time": "2026-12-20 00:03:00",
+            "status_as_of": "Live",
+            "train_start_date": "2026-12-19",
+            "next_stoppage_info": {"next_stoppage": "CNB", "next_stoppage_time_diff": "4h 40m", "next_stoppage_delay": 115},
+            "previous_stations": [
+              {"station_code": "HWH", "sta": "16:50", "etd": "16:50", "halt": 0},
+              {"station_code": "GAYA", "sta": "22:32", "etd": "22:35", "halt": 3},
+              {"station_code": "DDU", "sta": "00:43", "etd": "00:50", "halt": 7}
+            ],
+            "upcoming_stations": [
+              {"station_code": "PRYJ", "sta": "02:40", "etd": "02:42", "halt": 2},
+              {"station_code": "CNB", "sta": "04:45", "etd": "04:50", "halt": 5},
+              {"station_code": "NDLS", "sta": "10:00", "etd": "10:00", "halt": 0}
+            ]
+          }
+        },
+        "12417": {
+          "data": {
+            "delay": 15,
+            "current_station_code": "PRYJ",
+            "update_time": "2026-12-20 00:02:00",
+            "status_as_of": "Live",
+            "train_start_date": "2026-12-20",
+            "next_stoppage_info": {"next_stoppage": "CNB", "next_stoppage_time_diff": "6h 10m", "next_stoppage_delay": 15},
+            "previous_stations": [],
+            "upcoming_stations": [
+              {"station_code": "CNB", "sta": "06:10", "etd": "06:15", "halt": 5},
+              {"station_code": "ALJN", "sta": "09:15", "etd": "09:17", "halt": 2},
+              {"station_code": "NDLS", "sta": "11:30", "etd": "11:30", "halt": 0}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "offset_minutes": 120,
+      "simulated_time_ist": "2026-12-20T00:35:00+05:30",
+      "trains": {
+        "12301": {
+          "data": {
+            "delay": 125,
+            "current_station_code": "PRYJ",
+            "update_time": "2026-12-20 00:33:00",
+            "status_as_of": "Live",
+            "train_start_date": "2026-12-19",
+            "next_stoppage_info": {"next_stoppage": "CNB", "next_stoppage_time_diff": "4h 10m", "next_stoppage_delay": 125},
+            "previous_stations": [
+              {"station_code": "HWH", "sta": "16:50", "etd": "16:50", "halt": 0},
+              {"station_code": "GAYA", "sta": "22:32", "etd": "22:35", "halt": 3},
+              {"station_code": "DDU", "sta": "00:43", "etd": "00:50", "halt": 7}
+            ],
+            "upcoming_stations": [
+              {"station_code": "PRYJ", "sta": "02:40", "etd": "02:42", "halt": 2},
+              {"station_code": "CNB", "sta": "04:45", "etd": "04:50", "halt": 5},
+              {"station_code": "NDLS", "sta": "10:00", "etd": "10:00", "halt": 0}
+            ]
+          }
+        },
+        "12417": {
+          "data": {
+            "delay": 95,
+            "current_station_code": "PRYJ",
+            "update_time": "2026-12-20 00:32:00",
+            "status_as_of": "Live",
+            "train_start_date": "2026-12-20",
+            "next_stoppage_info": {"next_stoppage": "CNB", "next_stoppage_time_diff": "6h 10m", "next_stoppage_delay": 95},
+            "previous_stations": [],
+            "upcoming_stations": [
+              {"station_code": "CNB", "sta": "06:10", "etd": "06:15", "halt": 5},
+              {"station_code": "ALJN", "sta": "09:15", "etd": "09:17", "halt": 2},
+              {"station_code": "NDLS", "sta": "11:30", "etd": "11:30", "halt": 0}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "offset_minutes": 150,
+      "simulated_time_ist": "2026-12-20T01:05:00+05:30",
+      "trains": {
+        "12301": {
+          "data": {
+            "delay": 120,
+            "current_station_code": "PRYJ",
+            "update_time": "2026-12-20 01:03:00",
+            "status_as_of": "Live",
+            "train_start_date": "2026-12-19",
+            "next_stoppage_info": {"next_stoppage": "CNB", "next_stoppage_time_diff": "3h 40m", "next_stoppage_delay": 120},
+            "previous_stations": [
+              {"station_code": "HWH", "sta": "16:50", "etd": "16:50", "halt": 0},
+              {"station_code": "GAYA", "sta": "22:32", "etd": "22:35", "halt": 3},
+              {"station_code": "DDU", "sta": "00:43", "etd": "00:50", "halt": 7}
+            ],
+            "upcoming_stations": [
+              {"station_code": "PRYJ", "sta": "02:40", "etd": "02:42", "halt": 2},
+              {"station_code": "CNB", "sta": "04:45", "etd": "04:50", "halt": 5},
+              {"station_code": "NDLS", "sta": "10:00", "etd": "10:00", "halt": 0}
+            ]
+          }
+        },
+        "12417": {
+          "data": {
+            "delay": 140,
+            "current_station_code": "PRYJ",
+            "update_time": "2026-12-20 01:02:00",
+            "status_as_of": "Live",
+            "train_start_date": "2026-12-20",
+            "next_stoppage_info": {"next_stoppage": "CNB", "next_stoppage_time_diff": "6h 10m", "next_stoppage_delay": 140},
+            "previous_stations": [],
+            "upcoming_stations": [
+              {"station_code": "CNB", "sta": "06:10", "etd": "06:15", "halt": 5},
+              {"station_code": "ALJN", "sta": "09:15", "etd": "09:17", "halt": 2},
+              {"station_code": "NDLS", "sta": "11:30", "etd": "11:30", "halt": 0}
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
